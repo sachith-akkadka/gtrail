@@ -1,0 +1,29 @@
+// lib/firebase.ts
+
+// Step 1: Import the v9 modular functions
+import { initializeApp, getApps, getApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
+import { getStorage } from "firebase/storage";
+
+// Your web app's Firebase configuration
+export const firebaseConfig = {
+  apiKey: "AIzaSyAgnY-wG6r7XqpW4lQ-bfyH5TKIQIltYJw",
+  authDomain: "g-remind-ty66f.firebaseapp.com",
+  projectId: "g-remind-ty66f",
+  storageBucket: "g-remind-ty66f.appspot.com",
+  messagingSenderId: "56082403812",
+  appId: "1:56082403812:web:324b312cb367184b1577f1",
+};
+
+// Step 2: Initialize Firebase
+// We add a check to prevent re-initializing the app on hot reloads.
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+
+// Step 3: Get references to the services you need
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+// Step 4: Export the services
+export { app, auth, db, storage };
